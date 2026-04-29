@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+</head>
+<body>
+
+<h2>Enter OTP</h2>
+
+<input id="otp" placeholder="Enter OTP"><br><br>
+
+<button type="button" onclick="verifyOTP()">Verify</button>
+
+<p id="msg"></p>
+
+<script>
+console.log("Stored username:", localStorage.getItem("username"));
+
+async function verifyOTP() {
+
+    const otp = document.getElementById("otp").value;
+    const username = localStorage.getItem("username");
+
+    console.log("Sending:", username, otp);
+
+    try {
+        const res = await fetch("http://127.0.0.1:8000/api/verify-otp/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                otp: otp
+            })
+        });
+
+        const result = await res.json();
+        console.log(result);
+
+        document.getElementById("msg").innerText = result.message;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>
